@@ -61,3 +61,20 @@ CREATE TABLE item (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+-- 6. Tabela Associativa Doacao_Item (Relacionamento N:N entre Doacao e Item)
+CREATE TABLE doacao_item (
+    id_doacao INT NOT NULL,
+    id_item INT NOT NULL,
+    quantidade INT NOT NULL CHECK (quantidade > 0),
+    data_adicao DATE NOT NULL DEFAULT (CURRENT_DATE),
+    PRIMARY KEY ('id doacao', 'id item');
+    CONSTRAINT fk_doacao_item_doacao
+        FOREIGN KEY (id_doacao) REFERENCES doacao(id_doacao)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_doacao_item_item
+        FOREIGN KEY (id_item) REFERENCES item(id_item)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
