@@ -9,12 +9,12 @@ document.querySelector('#app').innerHTML = `
 fetch('/api/health')
   .then((res) => res.json())
   .then((data) => {
-    document.querySelector('#api-status').innetHTML = `
+    document.querySelector('#api-status').innerHTML = `
 Status da API: <strong>${data.status}</strong> - ${data.message} (${data.horaAtual})
 `;
   })
   .catch((err) => {
-    document.querySelector('#api-status').innetText =
+    document.querySelector('#api-status').innerText =
       'Erro ao conectar com a API.';
     console.error(err);
   });
